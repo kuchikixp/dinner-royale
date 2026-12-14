@@ -13,8 +13,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="description" content="Choose One Out of Two dinner cuisine elimination tournament to decide tonight's meal." />
 
-  <!-- Inline SVG App Icon for iOS & Shortcuts -->
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23e11d48'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' font-size='260' text-anchor='middle' dominant-baseline='middle'%3E🍜%3C/text%3E%3C/svg%3E" />
+  <!-- Custom App Icon (IMG_0611.jpeg) for iOS Home Screen & Favicon -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="IMG_0611.jpeg" />
+  <link rel="icon" type="image/jpeg" sizes="512x512" href="IMG_0611.jpeg" />
   <link id="manifest-link" rel="manifest" href="" />
 
   <!-- Tailwind CSS -->
@@ -133,8 +134,8 @@
     <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
       <!-- Brand / Reset -->
       <button onclick="app.confirmReturnHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 flex items-center justify-center text-lg shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform">
-          👑
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 flex items-center justify-center text-lg shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform overflow-hidden">
+          <img src="IMG_0611.jpeg" alt="Dinner Royale" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='👑';" />
         </div>
         <div>
           <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none text-white flex items-center gap-1.5">
@@ -496,8 +497,8 @@
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-pop-in">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 flex items-center justify-center text-xl">
-            🍜
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 flex items-center justify-center text-xl overflow-hidden">
+            <img src="IMG_0611.jpeg" alt="Dinner Royale" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='🍜';" />
           </div>
           <div>
             <h3 class="text-base font-extrabold text-white">Install Dinner Royale</h3>
@@ -548,8 +549,7 @@
      */
     (function initPWA() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#e11d48"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><text x="50%" y="54%" font-size="260" text-anchor="middle" dominant-baseline="middle">🍜</text></svg>`;
-        const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const iconUrl = new URL('IMG_0611.jpeg', window.location.href).href;
 
         const manifest = {
           name: 'Dinner Royale — Cuisine Elimination',
@@ -561,8 +561,8 @@
           theme_color: '#0f172a',
           orientation: 'portrait',
           icons: [
-            { src: iconDataUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-            { src: iconDataUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            { src: iconUrl, sizes: '192x192', type: 'image/jpeg', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/jpeg', purpose: 'any maskable' }
           ]
         };
 
@@ -573,11 +573,12 @@
         // Register inline Service Worker if supported by protocol (http/https)
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
           const swCode = `
-            const CACHE_NAME = 'dinner-royale-v1';
+            const CACHE_NAME = 'dinner-royale-v2';
+            const ASSETS_TO_CACHE = ['./', 'index.html', 'IMG_0611.jpeg'];
             self.addEventListener('install', (event) => {
               self.skipWaiting();
               event.waitUntil(
-                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+                caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE).catch(() => {}))
               );
             });
             self.addEventListener('activate', (event) => {
